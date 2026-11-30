@@ -1017,3 +1017,95 @@
                         <p class="font-serif" style="font-size: 1.2rem; font-style: italic;">&amp; Mrs. Rosemarie Almuete</p>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story" style="background: #ebf1f6;">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">How We Met &amp; Loved</p>
+                <h2 class="section-title">Our Love Story</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div style="display: flex; justify-content: center;">
+                <div class="card-box" style="padding: 40px; max-width: 800px; text-align: center;">
+                    <p style="font-size: 0.9rem; color: #555; line-height: 1.8;">From elementary school batchmates to soulmates, our story is a beautiful reminder that love finds its way in its own perfect time.
+                    <br><br>
+                    Years after living separate lives, a simple Facebook story about Chenee’s work caught Lad’s attention and sparked a conversation that changed everything. What started as reconnecting grew into late-night talks, shared laughter, and a bond that felt effortless and sure.
+                    <br><br>
+                    Now, we’re ready to begin forever—hand in hand, heart to heart.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">Engagement Moments</p>
+                <h2 class="section-title">Our Gallery</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="Chenee & John Prenup-22.jpg" alt="Lad and Chenee sunset prenup portrait by the shore">
+                </div>
+                <div class="gallery-item">
+                    <img src="Chenee & John Prenup-4.jpg" alt="Lad and Chenee smiling together in white shirts">
+                </div>
+                <div class="gallery-item">
+                    <img src="Chenee & John Prenup-11.jpg" alt="Lad and Chenee walking hand in hand in front of the church">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const envelopeOverlay = document.getElementById('envelope-overlay');
+        const envelope = document.getElementById('envelope');
+        const openEnvelopeBtn = document.getElementById('openEnvelopeBtn');
+        const audio = document.getElementById('weddingAudio');
+        const musicToggle = document.getElementById('musicToggle');
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        function openInvitation() {
+            envelope.classList.add('open');
+            setTimeout(() => {
+                envelopeOverlay.classList.add('fade-out');
+                document.body.classList.remove('envelope-active');
+                if (audio) {
+                    audio.play().catch(() => {});
+                }
+            }, 900);
+        }
+
+        envelope.addEventListener('click', openInvitation);
+        openEnvelopeBtn.addEventListener('click', openInvitation);
+
+        musicToggle.addEventListener('click', () => {
+            if (!audio) return;
+            if (audio.paused) {
+                audio.play().catch(() => {});
+            } else {
+                audio.pause();
+            }
+        });
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.style.display = mobileMenu.style.display === 'block' ? 'none' : 'block';
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
